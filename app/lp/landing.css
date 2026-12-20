@@ -1,0 +1,140 @@
+/* ল্যান্ডিং পেজ (Meta বিজ্ঞাপন) — মোবাইল-ফার্স্ট, শুধু /lp/* পেজে লোড হয় */
+.lp { --accent: #1f4a37; --accent-dark: #12261c; --lp-bg: #faf7f0; --lp-alt: #f1ece0; --lp-ink: #2b2a24; --lp-muted: #6d695c; --lp-line: rgba(138, 113, 58, .25); --lp-gold: #b3862f;
+  background: var(--lp-bg); color: var(--lp-ink); min-height: 100vh; overflow-x: hidden; padding-bottom: 84px; -webkit-text-size-adjust: 100%; }
+.lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
+.lp img { max-width: 100%; }
+.lp h1, .lp h2 { line-height: 1.22; margin: 0; letter-spacing: -.01em; }
+.lp p { margin: 0; }
+.lp-wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+.lp-narrow { max-width: 720px; }
+.lp button { font: inherit; cursor: pointer; }
+
+/* হেডার: শুধু লোগো (+ ফোন) — কোনো মেনু/কার্ট নেই */
+.lp-top { background: #fff; border-bottom: 1px solid var(--lp-line); position: sticky; top: 0; z-index: 30; }
+.lp-top-in { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+.lp-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; letter-spacing: .08em; }
+.lp-brand img { border-radius: 50%; }
+.lp-call { padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+/* হিরো */
+.lp-hero { padding: 18px 0 8px; }
+.lp-hero-in { display: grid; gap: 22px; }
+.lp-gallery { min-width: 0; }
+.lp-main { position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: #ece5d6; border: 1px solid var(--lp-line); }
+.lp-main img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+.lp-gallery-empty { aspect-ratio: 1 / 1; border-radius: 18px; background: #ece5d6; }
+.lp-garrow { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); font-size: 26px; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }
+.lp-garrow.prev { left: 8px; } .lp-garrow.next { right: 8px; }
+.lp-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.lp-thumbs::-webkit-scrollbar { display: none; }
+.lp-thumbs button { flex: 0 0 64px; height: 64px; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: #ece5d6; }
+.lp-thumbs button.on { border-color: var(--accent); }
+.lp-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lp-hero-text { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.lp-badge { background: var(--lp-gold); color: #fff; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+.lp-hero-text h1 { font-size: clamp(26px, 6.4vw, 40px); }
+.lp-lead { font-size: 17px; color: var(--lp-muted); line-height: 1.5; }
+.lp-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.lp-price b { font-size: 34px; color: var(--accent); line-height: 1; }
+.lp-price s { color: var(--lp-muted); font-size: 19px; }
+.lp-price em { font-style: normal; background: #ecdcc0; color: #8a5f12; font-weight: 700; font-size: 14px; padding: 4px 10px; border-radius: 8px; }
+.lp-price.sm b { font-size: 20px; } .lp-price.sm s { font-size: 15px; }
+.lp-stock { background: #fff3e0; color: #9a4a00; font-weight: 600; padding: 8px 12px; border-radius: 10px; font-size: 15px; }
+.lp-countdown { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px dashed var(--lp-gold); padding: 8px 14px; border-radius: 12px; font-size: 14px; color: var(--lp-muted); }
+.lp-countdown b { background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 17px; min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+.lp-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--accent); color: #fff; border: 0; border-radius: 14px; padding: 16px 22px; font-size: 18px; font-weight: 700; box-shadow: 0 8px 20px rgba(18, 38, 28, .22); text-align: center; transition: transform .15s, background .2s; }
+.lp-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.lp-cta:disabled { opacity: .65; cursor: wait; transform: none; }
+.lp-cta-lg { font-size: 19px; padding: 18px 22px; }
+.lp-cta-ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); box-shadow: none; }
+.lp-cta-ghost:hover { background: var(--accent); color: #fff; }
+.lp-trust { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--lp-muted); }
+
+/* সেকশন */
+.lp-sec { padding: 40px 0; }
+.lp-alt { background: var(--lp-alt); }
+.lp-sec h2 { font-size: clamp(22px, 5.4vw, 30px); text-align: center; margin-bottom: 22px; }
+.lp-benefits { display: grid; gap: 12px; }
+.lp-benefit { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--lp-line); border-radius: 14px; padding: 14px 16px; }
+.lp-benefit b { font-size: 17px; display: block; } .lp-benefit p { color: var(--lp-muted); margin-top: 4px; line-height: 1.5; font-size: 15px; }
+.lp-tick { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; margin-top: 2px; }
+.lp-text { font-size: 17px; line-height: 1.75; margin-bottom: 14px; white-space: pre-line; }
+.lp-video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.lp-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lp-video-file { width: 100%; border-radius: 16px; background: #000; }
+.lp-shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+.lp-shots img { width: 100%; border-radius: 12px; border: 1px solid var(--lp-line); background: #fff; }
+.lp-reviews { display: grid; gap: 12px; }
+.lp-review { margin: 0; background: #fff; border: 1px solid var(--lp-line); border-radius: 14px; padding: 16px; }
+.lp-review blockquote { margin: 8px 0; font-size: 16px; line-height: 1.55; } .lp-review figcaption { color: var(--lp-muted); font-size: 14px; }
+.lp-stars { color: #e0a313; letter-spacing: 2px; font-size: 18px; }
+.lp-faq { background: #fff; border: 1px solid var(--lp-line); border-radius: 12px; margin-bottom: 10px; }
+.lp-faq summary { cursor: pointer; padding: 14px 16px; font-weight: 600; font-size: 16px; list-style: none; }
+.lp-faq summary::-webkit-details-marker { display: none; }
+.lp-faq summary::after { content: "+"; float: right; font-size: 20px; color: var(--accent); }
+.lp-faq[open] summary::after { content: "−"; }
+.lp-faq p { padding: 0 16px 14px; color: var(--lp-muted); line-height: 1.6; }
+
+/* অর্ডার ফর্ম */
+.lp-order { background: linear-gradient(180deg, var(--lp-alt), var(--lp-bg)); scroll-margin-top: 64px; }
+.lp-product-mini { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.lp-product-mini img { border-radius: 12px; object-fit: cover; width: 72px; height: 72px; border: 1px solid var(--lp-line); }
+.lp-form { background: #fff; border: 1px solid var(--lp-line); border-radius: 20px; padding: 22px 18px; box-shadow: 0 14px 36px rgba(18, 38, 28, .10); display: grid; gap: 14px; }
+.lp-form h2 { font-size: 22px; text-align: left; margin: 0; }
+.lp-sub { color: var(--lp-muted); font-size: 15px; margin-top: -8px; }
+.lp-field { display: grid; gap: 6px; }
+.lp-field label { font-weight: 600; font-size: 15px; }
+.lp-field input, .lp-field select, .lp-field textarea { width: 100%; font: inherit; font-size: 16px; padding: 13px 14px; border: 1.5px solid #d9d0bd; border-radius: 12px; background: #fffdf8; color: var(--lp-ink); }
+.lp-field input:focus, .lp-field select:focus, .lp-field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31, 74, 55, .15); }
+.lp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lp-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.lp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #d9d0bd; background: #fffdf8; font-size: 15px; font-weight: 600; color: var(--lp-ink); }
+.lp-chip i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .2); }
+.lp-chip small { color: #b1442c; font-weight: 500; }
+.lp-chip.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+.lp-chip:disabled { opacity: .5; cursor: not-allowed; text-decoration: line-through; }
+.lp-bundles { display: grid; gap: 8px; }
+.lp-bundle { display: flex; justify-content: space-between; align-items: center; padding: 13px 14px; border-radius: 12px; border: 1.5px solid #d9d0bd; background: #fffdf8; font-size: 16px; color: var(--lp-ink); }
+.lp-bundle span { color: var(--accent); font-weight: 700; }
+.lp-bundle.on { border-color: var(--accent); background: #eef4ef; box-shadow: 0 0 0 2px rgba(31, 74, 55, .15); }
+.lp-bundle:disabled { opacity: .5; }
+.lp-qty { display: inline-flex; align-items: center; border: 1.5px solid #d9d0bd; border-radius: 12px; overflow: hidden; width: fit-content; background: #fffdf8; }
+.lp-qty button { width: 46px; height: 46px; border: 0; background: transparent; font-size: 22px; } .lp-qty b { min-width: 46px; text-align: center; font-size: 18px; }
+.lp-summary { background: #faf7f0; border: 1px dashed #cdbf9f; border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
+.lp-summary > div { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+.lp-save { color: #2e6b4d; }
+.lp-total { border-top: 1px solid var(--lp-line); padding-top: 10px; font-size: 18px !important; font-weight: 700; } .lp-total b { color: var(--accent); }
+.lp-error { background: #fdecea; color: #b1442c; border: 1px solid #f3c1b8; padding: 11px 14px; border-radius: 12px; font-size: 15px; }
+.lp-note { text-align: center; color: var(--lp-muted); font-size: 14px; }
+
+/* ফুটার ও স্টিকি বার */
+.lp-foot { padding: 28px 0 8px; text-align: center; color: var(--lp-muted); font-size: 14px; display: grid; gap: 4px; }
+.lp-foot b { color: var(--lp-ink); font-size: 16px; } .lp-foot a { color: var(--accent); text-decoration: underline; }
+.lp-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 14px; background: #fff; border-top: 1px solid var(--lp-line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(0, 0, 0, .08); transform: translateY(110%); transition: transform .25s; }
+.lp-bar.show { transform: translateY(0); }
+.lp-bar div { display: grid; line-height: 1.1; } .lp-bar small { color: var(--lp-muted); font-size: 12px; } .lp-bar b { font-size: 22px; color: var(--accent); }
+.lp-bar .lp-cta { width: auto; flex: 1; padding: 13px 16px; font-size: 17px; }
+
+/* ধন্যবাদ পেজ */
+.lp-thanks { padding: 44px 0 30px; text-align: center; }
+.lp-thanks .lp-narrow { display: grid; gap: 14px; justify-items: center; }
+.lp-check { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 42px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(18, 38, 28, .25); }
+.lp-thanks h1 { font-size: clamp(24px, 6vw, 34px); }
+.lp-orderno { background: #fff; border: 1px solid var(--lp-line); padding: 10px 18px; border-radius: 12px; font-size: 17px; }
+.lp-thanks .lp-summary { width: 100%; max-width: 420px; }
+.lp-actions { display: grid; gap: 10px; width: 100%; max-width: 420px; }
+
+/* বড় স্ক্রিন */
+@media (min-width: 860px) {
+  .lp { padding-bottom: 0; }
+  .lp-hero { padding: 36px 0 20px; }
+  .lp-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+  .lp-hero-text { gap: 18px; }
+  .lp-hero-text .lp-cta { width: auto; min-width: 280px; }
+  .lp-benefits { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .lp-reviews { grid-template-columns: repeat(2, 1fr); }
+  .lp-shots { grid-template-columns: repeat(4, 1fr); }
+  .lp-bar { display: none; }
+  .lp-form { padding: 30px 28px; }
+  .lp-sec { padding: 56px 0; }
+}
